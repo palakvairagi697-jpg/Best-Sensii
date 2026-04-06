@@ -1,0 +1,480 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Best Sensi - Gaming Tips</title>
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Rajdhani:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--neon:#00f5ff;--fire:#ff6b00;--dark:#050a14;--card:#0d1b2a;--gold:#ffd700;--green:#00ff88}
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:var(--dark);color:#fff;font-family:'Rajdhani',sans-serif;min-height:100vh;overflow-x:hidden}
+header{background:linear-gradient(135deg,#0a0f1e,#1a0a2e);border-bottom:2px solid var(--neon);padding:14px 20px;text-align:center;position:sticky;top:0;z-index:100;box-shadow:0 0 30px rgba(0,245,255,.3)}
+header h1{font-family:'Orbitron',monospace;font-size:1.6rem;color:var(--neon);text-shadow:0 0 20px var(--neon);letter-spacing:3px}
+header p{color:#aaa;font-size:.85rem;margin-top:3px}
+.main-layout{display:flex;min-height:calc(100vh - 70px)}
+.sidebar{width:160px;min-width:160px;background:#08111e;border-right:1px solid #1a2a3a;padding:10px;display:flex;flex-direction:column;gap:10px;position:sticky;top:70px;height:calc(100vh - 70px);overflow-y:auto}
+.sidebar-ad{background:linear-gradient(135deg,#0d1b2a,#1a0a2e);border:1px solid var(--fire);border-radius:8px;padding:10px;text-align:center;cursor:pointer;transition:all .3s;animation:sideGlow 2s infinite alternate}
+.sidebar-ad:hover{transform:scale(1.03);border-color:var(--neon)}
+.sidebar-ad .ad-img{width:100%;height:80px;object-fit:cover;border-radius:6px;margin-bottom:6px;background:#1a2a3a;display:flex;align-items:center;justify-content:center;font-size:2rem}
+.sidebar-ad .ad-img img{width:100%;height:80px;object-fit:cover;border-radius:6px}
+.sidebar-ad .ad-title{font-size:.72rem;color:var(--gold);font-weight:700}
+.sidebar-ad .ad-sub{font-size:.62rem;color:#aaa;margin-top:3px}
+@keyframes sideGlow{from{box-shadow:0 0 5px rgba(255,107,0,.3)}to{box-shadow:0 0 15px rgba(255,107,0,.7)}}
+.content{flex:1;padding:20px;max-width:680px;margin:0 auto}
+.step-section{display:none;animation:fadeIn .5s ease}
+.step-section.active{display:block}
+@keyframes fadeIn{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}
+.ad-card{background:linear-gradient(135deg,var(--card),#12203a);border:2px solid #1e3a5a;border-radius:16px;padding:24px;margin-bottom:20px;text-align:center;position:relative;overflow:hidden}
+.ad-card::before{content:'';position:absolute;top:-50%;left:-50%;width:200%;height:200%;background:radial-gradient(circle,rgba(0,245,255,.04) 0%,transparent 70%);animation:rotate 8s linear infinite}
+@keyframes rotate{to{transform:rotate(360deg)}}
+.ad-label{display:inline-block;background:var(--fire);color:#fff;font-size:.7rem;padding:3px 10px;border-radius:20px;font-weight:700;letter-spacing:1px;margin-bottom:12px}
+.ad-card h2{font-family:'Orbitron',monospace;font-size:1.1rem;color:var(--neon);margin-bottom:8px}
+.ad-card p{color:#ccc;font-size:.9rem;margin-bottom:16px}
+.ad-image-area{width:100%;height:160px;background:linear-gradient(135deg,#1a0a2e,#0a1a2e);border-radius:10px;margin-bottom:16px;display:flex;align-items:center;justify-content:center;overflow:hidden;border:1px solid #2a4a6a;position:relative}
+.ad-image-area img{width:100%;height:100%;object-fit:cover}
+.ad-placeholder{color:#3a5a7a;font-size:.85rem;text-align:center}
+.ad-placeholder span{display:block;font-size:2.5rem;margin-bottom:8px}
+.click-btn{display:inline-block;background:linear-gradient(135deg,var(--fire),#ff4500);color:#fff;border:none;padding:14px 40px;border-radius:50px;font-family:'Orbitron',monospace;font-size:.9rem;font-weight:700;cursor:pointer;letter-spacing:2px;transition:all .3s;box-shadow:0 4px 20px rgba(255,107,0,.4);position:relative;overflow:hidden;animation:pulse 2s infinite}
+.click-btn:hover{transform:scale(1.05);box-shadow:0 6px 30px rgba(255,107,0,.7)}
+.click-btn:disabled{background:#333;cursor:not-allowed;animation:none;box-shadow:none;color:#666}
+@keyframes pulse{0%,100%{box-shadow:0 4px 20px rgba(255,107,0,.4)}50%{box-shadow:0 4px 35px rgba(255,107,0,.8)}}
+.timer-box{display:none;margin:16px auto;width:100px;height:100px;border-radius:50%;border:4px solid var(--neon);align-items:center;justify-content:center;flex-direction:column;box-shadow:0 0 25px rgba(0,245,255,.4),inset 0 0 15px rgba(0,245,255,.1)}
+.timer-box.show{display:flex;animation:timerPop .4s ease}
+@keyframes timerPop{from{transform:scale(0)}to{transform:scale(1)}}
+.timer-num{font-family:'Orbitron',monospace;font-size:2rem;color:var(--neon);font-weight:900}
+.timer-label{font-size:.6rem;color:#aaa}
+.progress-bar{width:100%;height:6px;background:#1a2a3a;border-radius:3px;margin-top:12px;overflow:hidden}
+.progress-fill{height:100%;background:linear-gradient(90deg,var(--fire),var(--neon));border-radius:3px;transition:width 1s linear}
+.steps-indicator{display:flex;justify-content:center;gap:10px;margin-bottom:24px}
+.step-dot{width:12px;height:12px;border-radius:50%;background:#1a2a3a;border:2px solid #2a3a4a;transition:all .3s}
+.step-dot.done{background:var(--green);border-color:var(--green);box-shadow:0 0 8px var(--green)}
+.step-dot.active{background:var(--neon);border-color:var(--neon);box-shadow:0 0 8px var(--neon);animation:blink 1s infinite}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:.3}}
+.scroll-prompt{text-align:center;padding:40px 20px;background:linear-gradient(135deg,#0d1b2a,#1a0a2e);border:2px solid var(--gold);border-radius:16px;animation:goldGlow 2s infinite alternate}
+@keyframes goldGlow{from{box-shadow:0 0 10px rgba(255,215,0,.2)}to{box-shadow:0 0 30px rgba(255,215,0,.6)}}
+.scroll-prompt h2{font-family:'Orbitron',monospace;color:var(--gold);font-size:1.3rem;margin-bottom:12px}
+.scroll-prompt p{color:#ccc;margin-bottom:20px}
+.scroll-arrow{font-size:2.5rem;animation:bounce 1s infinite;display:block}
+@keyframes bounce{0%,100%{transform:translateY(0)}50%{transform:translateY(10px)}}
+.continue-btn{display:inline-block;background:linear-gradient(135deg,var(--gold),#ff8c00);color:#000;border:none;padding:14px 40px;border-radius:50px;font-family:'Orbitron',monospace;font-size:.9rem;font-weight:900;cursor:pointer;letter-spacing:2px;transition:all .3s;margin-top:16px;box-shadow:0 4px 25px rgba(255,215,0,.4)}
+.continue-btn:hover{transform:scale(1.07)}
+.final-section h2{font-family:'Orbitron',monospace;color:var(--neon);font-size:1.2rem;margin-bottom:16px;text-align:center}
+.photo-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin-bottom:24px}
+.photo-card{background:var(--card);border:1px solid #1e3a5a;border-radius:12px;overflow:hidden;position:relative;aspect-ratio:1}
+.photo-card img{width:100%;height:100%;object-fit:cover}
+.photo-card .remove-btn{position:absolute;top:6px;right:6px;background:rgba(255,0,0,.8);border:none;color:#fff;border-radius:50%;width:24px;height:24px;font-size:.8rem;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:all .2s}
+.photo-card .remove-btn:hover{background:red;transform:scale(1.1)}
+.photo-empty{width:100%;height:100%;display:flex;align-items:center;justify-content:center;color:#3a5a7a;font-size:.8rem;text-align:center;padding:10px}
+.admin-toggle{position:fixed;bottom:20px;right:20px;background:var(--fire);color:#fff;border:none;padding:12px 16px;border-radius:50px;font-family:'Orbitron',monospace;font-size:.75rem;cursor:pointer;z-index:999;box-shadow:0 4px 20px rgba(255,107,0,.5);letter-spacing:1px}
+.admin-panel{display:none;position:fixed;top:0;left:0;right:0;bottom:0;background:rgba(0,0,0,.85);z-index:1000;overflow-y:auto;padding:20px}
+.admin-panel.open{display:block}
+.admin-box{background:#0d1b2a;border:2px solid var(--neon);border-radius:16px;padding:24px;max-width:600px;margin:0 auto;box-shadow:0 0 40px rgba(0,245,255,.2)}
+.admin-box h2{font-family:'Orbitron',monospace;color:var(--neon);margin-bottom:20px;font-size:1.1rem}
+.admin-section{margin-bottom:24px;padding-bottom:24px;border-bottom:1px solid #1e3a5a}
+.admin-section:last-child{border-bottom:none}
+.admin-section h3{color:var(--gold);font-size:1rem;margin-bottom:12px;font-weight:700}
+.admin-ad-item{background:#050a14;border:1px solid #1e3a5a;border-radius:10px;padding:12px;margin-bottom:10px;display:flex;align-items:center;gap:10px}
+.admin-ad-info{flex:1}
+.admin-ad-info input,.admin-ad-info textarea{background:#0d1b2a;border:1px solid #2a4a6a;color:#fff;padding:6px 10px;border-radius:6px;font-family:'Rajdhani',sans-serif;width:100%;margin-bottom:5px;font-size:.85rem}
+.admin-ad-info input:focus,.admin-ad-info textarea:focus{outline:none;border-color:var(--neon)}
+.upload-btn{background:linear-gradient(135deg,#1a3a5a,#0a2a4a);border:1px dashed var(--neon);color:var(--neon);padding:8px 14px;border-radius:8px;cursor:pointer;font-size:.8rem;display:inline-flex;align-items:center;gap:6px;transition:all .2s}
+.upload-btn:hover{background:rgba(0,245,255,.1)}
+.remove-ad-btn{background:rgba(255,50,50,.2);border:1px solid rgba(255,50,50,.5);color:#ff5555;padding:6px 10px;border-radius:6px;cursor:pointer;font-size:.8rem;transition:all .2s}
+.remove-ad-btn:hover{background:rgba(255,50,50,.4)}
+.add-btn{background:linear-gradient(135deg,#00aa55,#007733);border:none;color:#fff;padding:9px 18px;border-radius:8px;cursor:pointer;font-family:'Rajdhani',sans-serif;font-weight:700;font-size:.85rem;margin-top:8px;transition:all .2s}
+.add-btn:hover{background:linear-gradient(135deg,#00cc66,#009944);transform:scale(1.02)}
+.save-btn{background:linear-gradient(135deg,var(--neon),#0088aa);border:none;color:#000;padding:12px 28px;border-radius:8px;cursor:pointer;font-family:'Orbitron',monospace;font-weight:700;font-size:.8rem;transition:all .2s;letter-spacing:1px}
+.save-btn:hover{transform:scale(1.04)}
+.close-admin{background:#1a2a3a;border:1px solid #3a5a7a;color:#ccc;padding:10px 24px;border-radius:8px;cursor:pointer;font-family:'Orbitron',monospace;font-size:.8rem;margin-top:10px;transition:all .2s}
+.close-admin:hover{border-color:var(--neon);color:var(--neon)}
+.success-msg{background:rgba(0,255,136,.1);border:1px solid var(--green);color:var(--green);padding:10px 16px;border-radius:8px;font-size:.85rem;margin-bottom:12px;display:none;animation:fadeIn .3s ease}
+.notif{position:fixed;bottom:80px;right:20px;background:var(--card);border:1px solid var(--green);color:var(--green);padding:12px 20px;border-radius:10px;font-size:.85rem;z-index:1100;display:none;box-shadow:0 4px 20px rgba(0,255,136,.2);animation:slideIn .3s ease}
+@keyframes slideIn{from{transform:translateX(100%)}to{transform:translateX(0)}}
+::-webkit-scrollbar{width:6px}
+::-webkit-scrollbar-track{background:#050a14}
+::-webkit-scrollbar-thumb{background:#1e3a5a;border-radius:3px}
+@media(max-width:600px){.sidebar{width:100px;min-width:100px}.content{padding:12px}}
+.sidebar-ad-row{background:#050a14;border:1px solid #1e3a5a;border-radius:10px;padding:10px;margin-bottom:8px}
+.sidebar-ad-row input{background:#0d1b2a;border:1px solid #2a4a6a;color:#fff;padding:5px 8px;border-radius:6px;font-family:'Rajdhani',sans-serif;width:100%;margin-bottom:4px;font-size:.8rem}
+.sidebar-ad-row input:focus{outline:none;border-color:var(--neon)}
+.sidebar-ad-row-actions{display:flex;gap:6px;margin-top:6px;flex-wrap:wrap;align-items:center}
+.photo-admin-row{background:#050a14;border:1px solid #1e3a5a;border-radius:10px;padding:10px;margin-bottom:8px;display:flex;align-items:center;gap:10px}
+.photo-admin-row img{width:60px;height:60px;object-fit:cover;border-radius:8px;border:1px solid #2a4a6a}
+.photo-admin-row .ph-empty{width:60px;height:60px;background:#1a2a3a;border-radius:8px;display:flex;align-items:center;justify-content:center;color:#3a5a7a;font-size:1.4rem}
+.unlock-badge{display:inline-flex;align-items:center;gap:8px;background:linear-gradient(135deg,#1a3a1a,#002a00);border:1px solid var(--green);color:var(--green);padding:8px 18px;border-radius:50px;font-size:.8rem;font-weight:700;margin-bottom:16px;animation:greenPulse 2s infinite}
+@keyframes greenPulse{0%,100%{box-shadow:0 0 8px rgba(0,255,136,.3)}50%{box-shadow:0 0 20px rgba(0,255,136,.7)}}
+</style>
+</head>
+<body>
+
+<header>
+  <h1>🎯 BEST SENSI</h1>
+  <p>Pro Gaming Sensitivity Guide | Free Fire &amp; BGMI</p>
+</header>
+
+<div class="main-layout">
+  <div class="sidebar" id="sidebar"></div>
+  <div class="content">
+    <div class="steps-indicator">
+      <div class="step-dot active" id="dot1"></div>
+      <div class="step-dot" id="dot2"></div>
+      <div class="step-dot" id="dot3"></div>
+      <div class="step-dot" id="dot4"></div>
+    </div>
+
+    <!-- STEP 1 -->
+    <div class="step-section active" id="step1">
+      <div class="ad-card">
+        <span class="ad-label">📢 STEP 1 OF 2 — CLICK AD</span>
+        <h2 id="ad1-title">🔥 FREE FIRE MAX SENSI</h2>
+        <p id="ad1-desc">Best sensitivity settings for pro players. Click the button to unlock!</p>
+        <div class="ad-image-area" id="ad1-img-area">
+          <div class="ad-placeholder"><span>🎮</span>Ad Image 1</div>
+        </div>
+        <button class="click-btn" id="btn1" onclick="startTimer(1)">👆 CLICK THIS AD</button>
+        <div class="timer-box" id="timer1">
+          <span class="timer-num" id="tnum1">20</span>
+          <span class="timer-label">seconds</span>
+        </div>
+        <div class="progress-bar"><div class="progress-fill" id="prog1" style="width:100%"></div></div>
+      </div>
+    </div>
+
+    <!-- STEP 2 -->
+    <div class="step-section" id="step2">
+      <div class="ad-card">
+        <span class="ad-label" style="background:var(--neon);color:#000;">📢 STEP 2 OF 2 — CLICK AD</span>
+        <h2 id="ad2-title">⚡ BGMI HEADSHOT SENSI</h2>
+        <p id="ad2-desc">Get the ultimate headshot sensitivity. Almost done — click and wait!</p>
+        <div class="ad-image-area" id="ad2-img-area">
+          <div class="ad-placeholder"><span>🎯</span>Ad Image 2</div>
+        </div>
+        <button class="click-btn" id="btn2" onclick="startTimer(2)" style="background:linear-gradient(135deg,var(--neon),#0088aa);color:#000;box-shadow:0 4px 20px rgba(0,245,255,.4);">👆 CLICK THIS AD</button>
+        <div class="timer-box" id="timer2" style="border-color:var(--fire);">
+          <span class="timer-num" id="tnum2" style="color:var(--fire);">20</span>
+          <span class="timer-label">seconds</span>
+        </div>
+        <div class="progress-bar"><div class="progress-fill" id="prog2" style="width:100%"></div></div>
+      </div>
+    </div>
+
+    <!-- STEP 3 -->
+    <div class="step-section" id="step3">
+      <div class="scroll-prompt">
+        <span class="scroll-arrow">⬇️</span>
+        <h2>Niche Scroll Karo!</h2>
+        <p>Dono ads click ho gaye! Ab niche scroll karo aur Continue button dabao to unlock karo Best Sensi settings!</p>
+        <div style="height:180px;display:flex;align-items:center;justify-content:center;">
+          <div style="text-align:center;color:#3a5a7a;">
+            <div style="font-size:3rem;">📜</div>
+            <div style="font-size:.85rem;margin-top:10px;">Scroll karo niche...</div>
+          </div>
+        </div>
+        <button class="continue-btn" id="continueBtn" onclick="goToFinal()" style="display:none;">
+          🚀 CONTINUE — UNLOCK NOW
+        </button>
+      </div>
+    </div>
+
+    <!-- STEP 4 -->
+    <div class="step-section" id="step4">
+      <div class="final-section">
+        <div style="text-align:center;margin-bottom:16px;">
+          <span class="unlock-badge">🔓 SENSI UNLOCKED!</span>
+        </div>
+        <h2>🏆 BEST SENSI SETTINGS</h2>
+        <p style="text-align:center;color:#aaa;margin-bottom:20px;font-size:.9rem;">Ye rahe aapke Pro Gaming Sensitivity Settings!</p>
+        <div class="photo-grid" id="photoGrid"></div>
+        <div id="noPhotos" style="text-align:center;color:#3a5a7a;padding:40px;display:none;">
+          <div style="font-size:3rem;">📷</div>
+          <div style="margin-top:10px;font-size:.9rem;">Admin panel se photos add karo</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<button class="admin-toggle" onclick="toggleAdmin()">⚙️ ADMIN</button>
+<div class="notif" id="notif">✅ Changes saved!</div>
+
+<!-- ADMIN PANEL -->
+<div class="admin-panel" id="adminPanel">
+  <div class="admin-box">
+    <h2>⚙️ ADMIN PANEL</h2>
+    <div class="success-msg" id="successMsg">✅ Saved successfully!</div>
+
+    <div class="admin-section">
+      <h3>📢 Ad 1 Settings</h3>
+      <div class="admin-ad-item">
+        <div id="admin-ad1-preview" style="width:60px;height:45px;background:#1a2a3a;border-radius:6px;display:flex;align-items:center;justify-content:center;color:#3a5a7a;font-size:1.2rem;overflow:hidden;flex-shrink:0;">🎮</div>
+        <div class="admin-ad-info">
+          <input type="text" id="ad1-title-input" placeholder="Ad 1 Title" value="🔥 FREE FIRE MAX SENSI">
+          <input type="text" id="ad1-desc-input" placeholder="Ad 1 Description" value="Best sensitivity settings for pro players. Click the button to unlock!">
+          <label class="upload-btn">📷 Upload Image <input type="file" accept="image/*" style="display:none" onchange="uploadAdImg(1,this)"></label>
+        </div>
+      </div>
+    </div>
+
+    <div class="admin-section">
+      <h3>📢 Ad 2 Settings</h3>
+      <div class="admin-ad-item">
+        <div id="admin-ad2-preview" style="width:60px;height:45px;background:#1a2a3a;border-radius:6px;display:flex;align-items:center;justify-content:center;color:#3a5a7a;font-size:1.2rem;overflow:hidden;flex-shrink:0;">🎯</div>
+        <div class="admin-ad-info">
+          <input type="text" id="ad2-title-input" placeholder="Ad 2 Title" value="⚡ BGMI HEADSHOT SENSI">
+          <input type="text" id="ad2-desc-input" placeholder="Ad 2 Description" value="Get the ultimate headshot sensitivity. Almost done — click and wait!">
+          <label class="upload-btn">📷 Upload Image <input type="file" accept="image/*" style="display:none" onchange="uploadAdImg(2,this)"></label>
+        </div>
+      </div>
+    </div>
+
+    <div class="admin-section">
+      <h3>📌 Sidebar Ads</h3>
+      <div id="sidebarAdsList"></div>
+      <button class="add-btn" onclick="addSidebarAd()">➕ Add Sidebar Ad</button>
+    </div>
+
+    <div class="admin-section">
+      <h3>🖼️ Final Photos (Sensi Settings)</h3>
+      <div id="photosList"></div>
+      <button class="add-btn" onclick="addPhotoSlot()">➕ Add Photo Slot</button>
+    </div>
+
+    <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:10px;">
+      <button class="save-btn" onclick="saveAll()">💾 SAVE ALL</button>
+      <button class="close-admin" onclick="toggleAdmin()">✖ CLOSE</button>
+    </div>
+  </div>
+</div>
+
+<script>
+// ---- STATE ----
+const state = {
+  ads: [
+    { title:'🔥 FREE FIRE MAX SENSI', desc:'Best sensitivity settings for pro players. Click the button to unlock!', img:null },
+    { title:'⚡ BGMI HEADSHOT SENSI', desc:'Get the ultimate headshot sensitivity. Almost done — click and wait!', img:null }
+  ],
+  sidebarAds: [
+    { title:'Pro Sensi Pack', sub:'Free Download', img:null },
+    { title:'FF Headshot Hack', sub:'Click Now!', img:null },
+    { title:'BGMI Tips 2024', sub:'Watch Now', img:null }
+  ],
+  photos: [],
+  timers: { 1: null, 2: null },
+  done: { 1: false, 2: false }
+};
+
+// ---- INIT ----
+function init() {
+  renderSidebar();
+  renderPhotoGrid();
+  renderAdminSidebar();
+  renderAdminPhotos();
+  setupScrollListener();
+}
+
+// ---- SIDEBAR ----
+function renderSidebar() {
+  const el = document.getElementById('sidebar');
+  el.innerHTML = state.sidebarAds.map((ad,i) => `
+    <div class="sidebar-ad" onclick="sidebarClick(${i})">
+      <div class="ad-img">${ad.img ? `<img src="${ad.img}">` : '🎮'}</div>
+      <div class="ad-title">${ad.title}</div>
+      <div class="ad-sub">${ad.sub}</div>
+    </div>`).join('');
+}
+function sidebarClick(i) { /* ad click placeholder */ }
+
+// ---- TIMER ----
+function startTimer(n) {
+  const btn = document.getElementById('btn'+n);
+  const timerBox = document.getElementById('timer'+n);
+  const tnum = document.getElementById('tnum'+n);
+  const prog = document.getElementById('prog'+n);
+  btn.disabled = true;
+  btn.textContent = '⏳ WAITING...';
+  timerBox.classList.add('show');
+  let t = 20;
+  tnum.textContent = t;
+  prog.style.width = '100%';
+  const iv = setInterval(() => {
+    t--;
+    tnum.textContent = t;
+    prog.style.width = (t/20*100)+'%';
+    if(t <= 0) {
+      clearInterval(iv);
+      state.done[n] = true;
+      timerBox.classList.remove('show');
+      btn.textContent = '✅ DONE!';
+      btn.style.background = 'linear-gradient(135deg,var(--green),#009944)';
+      btn.style.color = '#000';
+      prog.style.width = '0%';
+      setTimeout(() => {
+        if(n === 1) goToStep(2);
+        else goToStep(3);
+      }, 700);
+    }
+  }, 1000);
+}
+
+// ---- NAVIGATION ----
+function goToStep(n) {
+  document.querySelectorAll('.step-section').forEach(s => s.classList.remove('active'));
+  document.getElementById('step'+n).classList.add('active');
+  document.querySelectorAll('.step-dot').forEach((d,i) => {
+    d.classList.remove('active','done');
+    if(i+1 < n) d.classList.add('done');
+    if(i+1 === n) d.classList.add('active');
+  });
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+
+function setupScrollListener() {
+  window.addEventListener('scroll', () => {
+    const step3 = document.getElementById('step3');
+    if(!step3.classList.contains('active')) return;
+    const btn = document.getElementById('continueBtn');
+    if(window.scrollY > 80) btn.style.display = 'inline-block';
+  });
+}
+
+function goToFinal() {
+  goToStep(4);
+  renderPhotoGrid();
+}
+
+// ---- PHOTO GRID ----
+function renderPhotoGrid() {
+  const grid = document.getElementById('photoGrid');
+  const none = document.getElementById('noPhotos');
+  if(state.photos.length === 0) {
+    grid.innerHTML = '';
+    none.style.display = 'block';
+    return;
+  }
+  none.style.display = 'none';
+  grid.innerHTML = state.photos.map((p,i) => `
+    <div class="photo-card">
+      ${p ? `<img src="${p}">` : '<div class="photo-empty">📷 No Image</div>'}
+    </div>`).join('');
+}
+
+// ---- ADMIN TOGGLE ----
+function toggleAdmin() {
+  document.getElementById('adminPanel').classList.toggle('open');
+}
+
+// ---- AD IMAGE UPLOAD ----
+function uploadAdImg(n, input) {
+  const file = input.files[0]; if(!file) return;
+  const reader = new FileReader();
+  reader.onload = e => {
+    const src = e.target.result;
+    state.ads[n-1].img = src;
+    // update preview
+    const prev = document.getElementById('admin-ad'+n+'-preview');
+    prev.innerHTML = `<img src="${src}" style="width:100%;height:100%;object-fit:cover;border-radius:6px;">`;
+    // update main area
+    const area = document.getElementById('ad'+n+'-img-area');
+    area.innerHTML = `<img src="${src}">`;
+  };
+  reader.readAsDataURL(file);
+}
+
+// ---- ADMIN SIDEBAR ADS ----
+function renderAdminSidebar() {
+  const el = document.getElementById('sidebarAdsList');
+  el.innerHTML = state.sidebarAds.map((ad,i) => `
+    <div class="sidebar-ad-row" id="sadrow${i}">
+      <input type="text" value="${ad.title}" placeholder="Ad Title" onchange="state.sidebarAds[${i}].title=this.value">
+      <input type="text" value="${ad.sub}" placeholder="Sub text" onchange="state.sidebarAds[${i}].sub=this.value">
+      <div class="sidebar-ad-row-actions">
+        <label class="upload-btn" style="font-size:.75rem;">📷 Image <input type="file" accept="image/*" style="display:none" onchange="uploadSidebarImg(${i},this)"></label>
+        <button class="remove-ad-btn" onclick="removeSidebarAd(${i})">🗑 Remove</button>
+      </div>
+    </div>`).join('');
+}
+
+function addSidebarAd() {
+  state.sidebarAds.push({ title:'New Ad', sub:'Click Now', img:null });
+  renderAdminSidebar();
+}
+
+function removeSidebarAd(i) {
+  state.sidebarAds.splice(i,1);
+  renderAdminSidebar();
+  renderSidebar();
+}
+
+function uploadSidebarImg(i, input) {
+  const file = input.files[0]; if(!file) return;
+  const reader = new FileReader();
+  reader.onload = e => { state.sidebarAds[i].img = e.target.result; };
+  reader.readAsDataURL(file);
+}
+
+// ---- ADMIN PHOTOS ----
+function renderAdminPhotos() {
+  const el = document.getElementById('photosList');
+  if(state.photos.length === 0) {
+    el.innerHTML = '<div style="color:#3a5a7a;font-size:.85rem;padding:8px;">No photos yet. Click ➕ to add.</div>';
+    return;
+  }
+  el.innerHTML = state.photos.map((p,i) => `
+    <div class="photo-admin-row">
+      ${p ? `<img src="${p}">` : '<div class="ph-empty">📷</div>'}
+      <div style="flex:1;">
+        <label class="upload-btn" style="font-size:.75rem;margin-bottom:4px;">
+          📷 ${p?'Change':'Upload'} Photo
+          <input type="file" accept="image/*" style="display:none" onchange="uploadPhoto(${i},this)">
+        </label>
+      </div>
+      <button class="remove-ad-btn" onclick="removePhoto(${i})">🗑</button>
+    </div>`).join('');
+}
+
+function addPhotoSlot() {
+  state.photos.push(null);
+  renderAdminPhotos();
+}
+
+function removePhoto(i) {
+  state.photos.splice(i,1);
+  renderAdminPhotos();
+}
+
+function uploadPhoto(i, input) {
+  const file = input.files[0]; if(!file) return;
+  const reader = new FileReader();
+  reader.onload = e => {
+    state.photos[i] = e.target.result;
+    renderAdminPhotos();
+  };
+  reader.readAsDataURL(file);
+}
+
+// ---- SAVE ALL ----
+function saveAll() {
+  // Update ad titles & descs
+  state.ads[0].title = document.getElementById('ad1-title-input').value;
+  state.ads[0].desc  = document.getElementById('ad1-desc-input').value;
+  state.ads[1].title = document.getElementById('ad2-title-input').value;
+  state.ads[1].desc  = document.getElementById('ad2-desc-input').value;
+  document.getElementById('ad1-title').textContent = state.ads[0].title;
+  document.getElementById('ad1-desc').textContent  = state.ads[0].desc;
+  document.getElementById('ad2-title').textContent = state.ads[1].title;
+  document.getElementById('ad2-desc').textContent  = state.ads[1].desc;
+  renderSidebar();
+  renderPhotoGrid();
+  // Show success
+  const msg = document.getElementById('successMsg');
+  msg.style.display = 'block';
+  const notif = document.getElementById('notif');
+  notif.style.display = 'block';
+  setTimeout(()=>{ msg.style.display='none'; notif.style.display='none'; }, 2500);
+}
+
+init();
+</script>
+</body>
+</html>
